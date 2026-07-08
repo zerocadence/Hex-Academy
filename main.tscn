@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cj7013paopn54"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+
+[sub_resource type="Sky" id="Sky_7dm0k"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_nny1e"]
+background_mode = 2
+sky = SubResource("Sky_7dm0k")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_6kl2l"]
+
+[node name="Main" type="Node3D" unique_id=815719370]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1043582691]
+current = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2004675761]
+environment = SubResource("Environment_nny1e")
+camera_attributes = SubResource("CameraAttributesPractical_6kl2l")
