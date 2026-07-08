@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://brdab26j3vyof"]
 
-[ext_resource type="PackedScene" uid="uid://br2ujoxnv3hdd" path="res://Assets/Hexagon.blend" id="1_027m2"]
+[ext_resource type="Script" uid="uid://dmfdx7j67qr6v" path="res://Scenes/HexContainer.cs" id="1_30h3v"]
+[ext_resource type="PackedScene" uid="uid://cio0610u62dhb" path="res://Scenes/Hexagon.tscn" id="2_mtmti"]
 
 [node name="HexContainer" type="Node3D" unique_id=1635962950]
+script = ExtResource("1_30h3v")
 
-[node name="Hexagon" parent="." unique_id=562978682 instance=ExtResource("1_027m2")]
+[node name="Hexagon" parent="." unique_id=562978682 instance=ExtResource("2_mtmti")]

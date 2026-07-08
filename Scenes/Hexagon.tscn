@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cio0610u62dhb"]
+
+[ext_resource type="PackedScene" uid="uid://br2ujoxnv3hdd" path="res://Assets/Hexagon.blend" id="1_ym8bo"]
+
+[node name="Hexagon" unique_id=562978682 instance=ExtResource("1_ym8bo")]
