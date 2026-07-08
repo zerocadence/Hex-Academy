@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cj7013paopn54"]
 
+[ext_resource type="PackedScene" uid="uid://brdab26j3vyof" path="res://Scenes/HexContainer.tscn" id="1_jjgbg"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 
 [sub_resource type="Sky" id="Sky_7dm0k"]
@@ -14,8 +16,11 @@ sky = SubResource("Sky_7dm0k")
 [node name="Main" type="Node3D" unique_id=815719370]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1043582691]
+transform = Transform3D(1, 0, 0, 0, 0.022852773, 0.9997389, 0, -0.9997389, 0.022852773, 0, 4.773184, 0)
 current = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2004675761]
 environment = SubResource("Environment_nny1e")
 camera_attributes = SubResource("CameraAttributesPractical_6kl2l")
+
+[node name="HexContainer" parent="." unique_id=1635962950 instance=ExtResource("1_jjgbg")]
