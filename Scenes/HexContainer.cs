@@ -1,4 +1,5 @@
 using Godot;
+using Godot.Collections;
 using System;
 using System.Drawing;
 
@@ -18,7 +19,7 @@ public partial class HexContainer : Node3D
 	public override void _Ready()
 	{
 		hexScene = GD.Load<PackedScene>("res://Scenes/Hexagon.tscn"); 
-		hexInstance = hexScene.Instantiate() as Node3D;
+		/*hexInstance = hexScene.Instantiate() as Node3D;
 		hexInstance2 = hexScene.Instantiate() as Node3D;
 		hexInstance3 = hexScene.Instantiate() as Node3D;
 		AddChild(hexInstance);
@@ -32,7 +33,7 @@ public partial class HexContainer : Node3D
 		GD.Print("Cartesian Coordinates, HexInstance2: ", hexInstance2.GlobalPosition, 
 		"Axial result: ", PixelToHexConversion(hexInstance2.GlobalPosition.X, hexInstance2.GlobalPosition.Z));
 		GD.Print("Cartesian Coordinates, HexInstance3: ", hexInstance3.GlobalPosition, 
-		"Axial result: ", PixelToHexConversion(hexInstance3.GlobalPosition.X, hexInstance3.GlobalPosition.Z));
+		"Axial result: ", PixelToHexConversion(hexInstance3.GlobalPosition.X, hexInstance3.GlobalPosition.Z));*/
 
 
 
@@ -98,5 +99,12 @@ public partial class HexContainer : Node3D
 		}
 
 		return new Vector3I(Qi,Ri,Si);
+	}
+
+	// Making a spiral ring of hexagons
+
+	public void MakeHexGrid()
+	{
+		
 	}
 }
