@@ -11,7 +11,7 @@ public partial class HexContainer : Node3D
 	private Node3D hexInstance3;
 	private const float HEXSIZE = 0.5f; // outer radius of one hex
 	private const float HEXWIDTH = 1.0f; // full width diameter of one hex
-	private const float HEXHEIGHT = 0.732f * HEXSIZE; // full height diameter of one hex
+	private const float HEXHEIGHT = 0.732f; // full height diameter of one hex
 	private const float HOR_DISTANCE = 1.5f; // horizontal space between hexes
 	private const float VERT_DISTANCE = 0.5f; // vertical space between hexes
 
@@ -71,6 +71,30 @@ public partial class HexContainer : Node3D
 		
 
 		
+	}
+
+	public Vector2 HexToPixelConversion(float Q, float R)
+	{
+		float X = 0.0f;
+		float Y = 0.0f;
+		float S = -Q - R;
+
+		// Round before calculation
+
+		Vector3I rounded = CubeRound(Q, R, S);
+
+
+		// Hex to Cartesian
+
+		X = ( 3.0f / 2.0f * rounded.X );
+		Y = ( Mathf.Sqrt(3) / 2 * rounded.X + Mathf.Sqrt(3) * rounded.Y);
+
+		// Scale cartesian coordinates
+
+		X = X * HEXSIZE;
+		Y = Y * HEXSIZE;
+
+		return new Vector2(X, Y);
 	}
 
 	public Vector3I CubeRound(float Q, float R, float S)
