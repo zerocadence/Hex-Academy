@@ -1,6 +1,7 @@
 using Godot;
 using Godot.Collections;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 
 public partial class HexContainer : Node3D
@@ -14,28 +15,32 @@ public partial class HexContainer : Node3D
 	private const float HEXHEIGHT = 0.732f; // full height diameter of one hex
 	private const float HOR_DISTANCE = 1.5f; // horizontal space between hexes
 	private const float VERT_DISTANCE = 0.5f; // vertical space between hexes
+	private List<Node3D> hexList  = new List<Node3D>();
 
 
 	public override void _Ready()
 	{
 		hexScene = GD.Load<PackedScene>("res://Scenes/Hexagon.tscn"); 
-		/*hexInstance = hexScene.Instantiate() as Node3D;
-		hexInstance2 = hexScene.Instantiate() as Node3D;
-		hexInstance3 = hexScene.Instantiate() as Node3D;
-		AddChild(hexInstance);
-		AddChild(hexInstance2);
-		AddChild(hexInstance3);
-		hexInstance.GlobalPosition = new Vector3(HOR_DISTANCE,0,0);
-		hexInstance2.GlobalPosition = new Vector3(HOR_DISTANCE * 0.5f,0,-VERT_DISTANCE);
-		hexInstance3.GlobalPosition = new Vector3(HOR_DISTANCE * 0.5f,0,VERT_DISTANCE);
-		GD.Print("Cartesian Coordinates, HexInstance: ", hexInstance.GlobalPosition, 
-		"Axial result: ", PixelToHexConversion(hexInstance.GlobalPosition.X, hexInstance.GlobalPosition.Z));
-		GD.Print("Cartesian Coordinates, HexInstance2: ", hexInstance2.GlobalPosition, 
-		"Axial result: ", PixelToHexConversion(hexInstance2.GlobalPosition.X, hexInstance2.GlobalPosition.Z));
-		GD.Print("Cartesian Coordinates, HexInstance3: ", hexInstance3.GlobalPosition, 
-		"Axial result: ", PixelToHexConversion(hexInstance3.GlobalPosition.X, hexInstance3.GlobalPosition.Z));*/
 
+		
+		
+		int gridSize = 20;
+		float qColumn = 1.0f;
+		float rRow = 1.0f;
+		for (int q = 0; q <= gridSize; q++);
+		{
+			for (int r = 0; r <= gridSize; r++)
+			{
+				qColumn = HEXSIZE + 1 - qColumn;
+				rRow++;
+				Node3D newHex = hexScene.Instantiate<Node3D>();
+				AddChild(newHex);
+				Vector2 hexCoords = HexToPixelConversion(qColumn, rRow);
+				newHex.GlobalPosition = new Vector3(hexCoords.X, 0, hexCoords.Y);
+			}
+		}
 
+		
 
 
 	}
@@ -125,10 +130,7 @@ public partial class HexContainer : Node3D
 		return new Vector3I(Qi,Ri,Si);
 	}
 
-	// Making a spiral ring of hexagons
+	
 
-	public void MakeHexGrid()
-	{
-		
-	}
+	
 }
